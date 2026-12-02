@@ -1,7 +1,9 @@
 import { Input } from "@/components/ui/input";
+import { useAppSelector } from "@/redux/hooks";
 import { Search } from "lucide-react";
 
 function Header() {
+  const name = useAppSelector((state) => state.user.userName);
   return (
     <header className="flex items-center justify-between bg-yellow-500 px-6 py-3 uppercase tracking-widest">
       <a
@@ -26,6 +28,9 @@ function Header() {
           <Search className="h-5 w-5" />
         </button>
       </form>
+      <div className="flex items-center gap-3 font-mono text-sm font-medium text-stone-800">
+        <span className="font-semibold">{name}</span>
+      </div>
     </header>
   );
 }
