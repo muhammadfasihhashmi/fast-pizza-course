@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { RootState } from "../store";
 
-interface CartPizza {
+export interface CartPizza {
   pizzaId: number;
   name: string;
   quantity: number;
@@ -44,6 +44,9 @@ const cartSlice = createSlice({
         item.totalPrice = item.quantity * item.unitPrice;
       }
     },
+    clearCart: (state) => {
+      state.cart = [];
+    },
   },
 });
 
@@ -52,6 +55,7 @@ export const {
   removeFromCart,
   incrementQuantity,
   decrementQuantity,
+  clearCart,
 } = cartSlice.actions;
 export const cartReducer = cartSlice.reducer;
 

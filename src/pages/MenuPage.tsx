@@ -1,3 +1,4 @@
+import CartOverview from "@/components/features/cart/CartOverview";
 import MenuItem from "@/components/features/menu/MenuItem";
 import { useAppSelector } from "@/redux/hooks";
 import { getMenu } from "@/services/menu.services";
@@ -14,7 +15,7 @@ function MenuPage() {
     queryFn: getMenu,
   });
 
-  console.log(useAppSelector((state) => state.cart.cart));
+  const cart = useAppSelector((state) => state.cart.cart);
 
   if (isLoading) {
     return (
@@ -54,6 +55,7 @@ function MenuPage() {
           ))}
         </div>
       </div>
+      {cart.length > 0 && <CartOverview />}
     </div>
   );
 }
